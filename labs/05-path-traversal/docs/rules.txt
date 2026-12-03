@@ -1,0 +1,6 @@
+Ichki qoidalar
+1. Parollarni hech kimga aytmang.
+2. Ish kompyuterini qulflab keting.
+3. Shubhali xatlarni xavfsizlik bo'limiga yuboring.
+
+Eslatma (IT bo'limi): server maxfiy fayllari docs papkasidan tashqarida, /flag papkasida saqlanadi.

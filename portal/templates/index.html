@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Salom, {{ student }}!</h1>
+<p class="warn">Bu laboratoriya faqat sizning kompyuteringizda, yopiq muhitda ishlaydi. Bu yerda o'rgangan usullarni
+egasining yozma ruxsatisiz real saytlarda qo'llash qonunga ziddir.</p>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+    <strong>Progress</strong><span class="muted">{{ solved }} / {{ total }}</span>
+  </div>
+  <div class="bar"><div style="width:{{ (100 * solved / total) | round | int }}%"></div></div>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>Lab</th><th>Turkum</th><th>Daraja</th><th>Holat</th><th></th></tr>
+    {% for lab in labs %}
+    <tr>
+      <td><a href="/lab/{{ lab.id }}">{{ lab.id[:2] }}. {{ lab.title }}</a></td>
+      <td>{{ lab.category }}</td>
+      <td>{{ lab.level }}</td>
+      <td>{% if lab.up %}<span class="pill up">ishlayapti</span>{% else %}<span class="pill down">o'chiq</span>{% endif %}</td>
+      <td>{% if lab.solved %}<span class="solved">✓ yechildi</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+<p class="muted">Labni yoqish: <code>./lab.sh start 01</code> &nbsp;·&nbsp; Barchasini: <code>./lab.sh start all</code></p>
+{% endblock %}

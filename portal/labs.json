@@ -1,0 +1,10 @@
+[
+  {"id": "01-xss-reflected", "service": "xss-reflected", "port": 8001, "title": "Reflected XSS", "category": "XSS", "level": "Oson"},
+  {"id": "02-xss-stored", "service": "xss-stored", "port": 8002, "title": "Stored XSS (filtrni aylanib o'tish)", "category": "XSS", "level": "O'rta"},
+  {"id": "03-sqli-login", "service": "sqli-login", "port": 8003, "title": "SQL Injection: login bypass", "category": "Injection", "level": "Oson"},
+  {"id": "04-cmd-injection", "service": "cmd-injection", "port": 8004, "title": "OS Command Injection", "category": "Injection", "level": "Oson"},
+  {"id": "05-path-traversal", "service": "path-traversal", "port": 8005, "title": "Path Traversal", "category": "Fayl tizimi", "level": "Oson"},
+  {"id": "06-idor", "service": "idor", "port": 8006, "title": "IDOR: begona ma'lumotlar", "category": "Access control", "level": "Oson"},
+  {"id": "07-csrf", "service": "csrf", "port": 8007, "title": "CSRF: admin nomidan so'rov", "category": "Sessiya", "level": "O'rta"},
+  {"id": "08-ssrf", "service": "ssrf", "port": 8008, "title": "SSRF: ichki tarmoqqa kirish", "category": "Server", "level": "O'rta"}
+]

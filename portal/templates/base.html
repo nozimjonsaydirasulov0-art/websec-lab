@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}WebSec Lab{% endblock %}</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#262b36; --fg:#e6e8ee; --dim:#9aa3b2; --acc:#4fd1c5; --ok:#48bb78; --err:#f56565; --warn:#ecc94b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:24px; align-items:center; }
+  header a { color:var(--fg); text-decoration:none; }
+  header .brand { font-weight:700; color:var(--acc); }
+  header nav { display:flex; gap:18px; color:var(--dim); }
+  main { max-width:960px; margin:0 auto; padding:28px 24px 60px; }
+  a { color:var(--acc); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:500; font-size:13px; }
+  .pill { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); }
+  .up { color:var(--ok); border-color:var(--ok); }
+  .down { color:var(--dim); }
+  .solved { color:var(--ok); }
+  code, pre { font-family:ui-monospace, "JetBrains Mono", Consolas, monospace; font-size:13px; }
+  code { background:#0b0d11; padding:1px 5px; border-radius:4px; }
+  pre { background:#0b0d11; padding:12px; border-radius:8px; overflow:auto; border:1px solid var(--line); }
+  pre code { padding:0; background:none; }
+  input[type=text] { background:#0b0d11; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 10px; width:100%; font:inherit; }
+  button { background:var(--acc); color:#06201d; border:0; border-radius:6px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
+  button.ghost { background:none; color:var(--dim); border:1px solid var(--line); }
+  .flash { padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  .flash.ok { background:#12301f; border:1px solid var(--ok); }
+  .flash.err { background:#3a1717; border:1px solid var(--err); }
+  .warn { border-left:3px solid var(--warn); padding-left:12px; color:var(--dim); }
+  details { border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin-bottom:8px; }
+  summary { cursor:pointer; color:var(--acc); }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--ok); }
+  .muted { color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">WebSec Lab</a>
+  <nav>
+    <a href="/">Labs</a>
+    <a href="/collector">Collector</a>
+    <a href="/exploit/edit">Exploit server</a>
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in msgs %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

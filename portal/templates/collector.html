@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Collector — WebSec Lab{% endblock %}
+{% block body %}
+<h1>Collector</h1>
+<div class="card">
+  <p>Bu sizning "hujumchi serveringiz". XSS payload'i ma'lumotni shu yerga yuboradi.</p>
+  <ul>
+    <li><strong>Admin bot</strong> (ichki tarmoq) uchun manzil: <code>http://portal:5000/c?d=...</code></li>
+    <li><strong>O'z brauzeringizdan</strong> sinash uchun: <code>http://127.0.0.1:8000/c?d=...</code></li>
+  </ul>
+  <p class="muted">Sahifani yangilab turing. Oxirgi 200 ta so'rov saqlanadi (portal qayta ishga tushsa o'chadi).</p>
+  <form method="post" action="/collector/clear"><button class="ghost">Tozalash</button></form>
+</div>
+
+{% if not items %}
+  <p class="muted">Hali hech qanday so'rov kelmadi.</p>
+{% endif %}
+{% for it in items %}
+<div class="card">
+  <div class="muted">{{ it.time }} · {{ it.method }} · {{ it.remote }}</div>
+  <pre><code>{{ it.path }}</code></pre>
+  {% if it.body %}<pre><code>{{ it.body }}</code></pre>{% endif %}
+  <div class="muted" style="font-size:12px">{{ it.ua }}</div>
+</div>
+{% endfor %}
+{% endblock %}

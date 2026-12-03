@@ -1,0 +1,139 @@
+# WebSec Lab — yopiq muhitda veb zaifliklarni o'rganish laboratoriyasi.
+# Barcha portlar faqat 127.0.0.1 ga bog'langan: tashqi tarmoqdan ko'rinmaydi.
+# Ishga tushirish uchun: ./lab.sh start <lab>   (to'g'ridan-to'g'ri compose shart emas)
+# Xavfsizlik: labs FLAG_SEED'ni OLMAYDI, faqat o'z flagini (FLAG_0x, lab.sh .env'ga yozadi).
+# Aks holda RCE/SSRF orqali seed'ni o'qib, barcha flaglarni hisoblash mumkin bo'lardi.
+
+name: websec-lab
+
+x-lab: &lab
+  restart: unless-stopped
+  mem_limit: 256m
+  pids_limit: 100
+  security_opt:
+    - no-new-privileges:true
+  networks: [labnet]
+
+services:
+  # ---------- Doimiy xizmatlar ----------
+  portal:
+    <<: *lab
+    build: ./portal
+    ports:
+      - "127.0.0.1:8000:5000"
+    environment:
+      FLAG_SEED: ${FLAG_SEED:-change-me}
+      STUDENT: ${STUDENT:-talaba}
+    volumes:
+      - ./labs:/labs:ro
+      - portal-data:/data
+
+  # XSS va CSRF labs uchun "admin" brauzeri (headless Chromium)
+  bot:
+    <<: *lab
+    build: ./bot
+    profiles: [xss-reflected, xss-stored, csrf, all]
+    mem_limit: 768m
+    pids_limit: 300
+    shm_size: 256m
+    environment:
+      FLAG_SEED: ${FLAG_SEED:-change-me}
+
+  # ---------- Labs ----------
+  xss-reflected:
+    <<: *lab
+    build: ./labs/01-xss-reflected
+    profiles: [xss-reflected, all]
+    ports:
+      - "127.0.0.1:8001:5000"
+    environment:
+      VARIANT: ${VARIANT:-app}
+
+  xss-stored:
+    <<: *lab
+    build: ./labs/02-xss-stored
+    profiles: [xss-stored, all]
+    ports:
+      - "127.0.0.1:8002:5000"
+    environment:
+      VARIANT: ${VARIANT:-app}
+
+  sqli-login:
+    <<: *lab
+    build: ./labs/03-sqli-login
+    profiles: [sqli-login, all]
+    ports:
+      - "127.0.0.1:8003:5000"
+    environment:
+      FLAG: ${FLAG_03:-run-lab.sh-init}
+      VARIANT: ${VARIANT:-app}
+
+  cmd-injection:
+    <<: *lab
+    build: ./labs/04-cmd-injection
+    profiles: [cmd-injection, all]
+    ports:
+      - "127.0.0.1:8004:5000"
+    environment:
+      FLAG: ${FLAG_04:-run-lab.sh-init}
+      VARIANT: ${VARIANT:-app}
+
+  path-traversal:
+    <<: *lab
+    build: ./labs/05-path-traversal
+    profiles: [path-traversal, all]
+    ports:
+      - "127.0.0.1:8005:5000"
+    environment:
+      FLAG: ${FLAG_05:-run-lab.sh-init}
+      VARIANT: ${VARIANT:-app}
+
+  idor:
+    <<: *lab
+    build: ./labs/06-idor
+    profiles: [idor, all]
+    ports:
+      - "127.0.0.1:8006:5000"
+    environment:
+      FLAG: ${FLAG_06:-run-lab.sh-init}
+      VARIANT: ${VARIANT:-app}
+
+  csrf:
+    <<: *lab
+    build: ./labs/07-csrf
+    profiles: [csrf, all]
+    ports:
+      - "127.0.0.1:8007:5000"
+    environment:
+      FLAG: ${FLAG_07:-run-lab.sh-init}
+      VARIANT: ${VARIANT:-app}
+
+  ssrf:
+    <<: *lab
+    build: ./labs/08-ssrf
+    profiles: [ssrf, all]
+    networks: [labnet, internal]
+    ports:
+      - "127.0.0.1:8008:5000"
+    environment:
+      VARIANT: ${VARIANT:-app}
+
+  # SSRF nishoni: faqat ichki tarmoqda, porti tashqariga ochilmagan
+  internal-api:
+    <<: *lab
+    build: ./labs/08-ssrf/internal-api
+    profiles: [ssrf, all]
+    networks: [internal]
+    environment:
+      FLAG: ${FLAG_08:-run-lab.sh-init}
+
+networks:
+  labnet:
+    driver: bridge
+  # internal: true — bu tarmoqdan internetga va host'ga chiqib bo'lmaydi
+  internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  portal-data:

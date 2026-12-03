@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ lab.title }} — WebSec Lab{% endblock %}
+{% block body %}
+<p><a href="/">← Labs</a></p>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <span class="pill">{{ lab.category }}</span> <span class="pill">{{ lab.level }}</span>
+      {% if solved %}<span class="pill up">✓ yechildi</span>{% endif %}
+    </div>
+    {% if up %}
+      <a href="http://127.0.0.1:{{ lab.port }}" target="_blank" rel="noopener"><button>Labni ochish →</button></a>
+    {% else %}
+      <span class="muted">Lab o'chiq. Yoqish: <code>./lab.sh start {{ lab.id[:2] }}</code></span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">{{ readme | safe }}</div>
+
+{% if hints %}
+<div class="card">
+  <h3 style="margin-top:0">Maslahatlar</h3>
+  <p class="muted">Avval o'zingiz urinib ko'ring. Maslahatlarni ketma-ket oching.</p>
+  {% for h in hints %}
+  <details><summary>{{ h.title }}</summary>{{ h.html | safe }}</details>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+  <h3 style="margin-top:0">Flagni topshirish</h3>
+  <form method="post" action="/submit/{{ lab.id }}" style="display:flex;gap:8px">
+    <input type="text" name="flag" placeholder="FLAG{...}" autocomplete="off" required>
+    <button>Tekshirish</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+Kompaniya hujjatlar portaliga xush kelibsiz!
+
+Bu yerda ichki qoidalar va yangiliklar bilan tanishishingiz mumkin.
+Hujjatlar /srv/docs papkasida saqlanadi.
